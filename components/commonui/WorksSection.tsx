@@ -12,6 +12,7 @@ export interface ProjectItem {
   slug: string;
   tools: string[];
   img: string;
+  alt: string;
   projectlink: string;
 }
 
@@ -23,6 +24,7 @@ const allProjects: ProjectItem[] = [
     tools: ["NEXT.JS", "TYPESCRIPT", "TAILWIND"],
     projectlink: "https://vazhayilnatural.netlify.app/",
     img: "/images/vazhayilnatural.webp",
+    alt: "Vazhayil Natural eco-tech web platform built with Next.js and Tailwind CSS",
   },
   {
     id: "02",
@@ -31,6 +33,7 @@ const allProjects: ProjectItem[] = [
     tools: ["NEXT.JS", "TYPESCRIPT", "TAILWIND"],
     projectlink: "https://qintgroup.com/",
     img: "/images/quint.jpeg",
+    alt: "QINT Group GCC engineering and MEP handover management portal built with Next.js",
   },
   {
     id: "03",
@@ -39,6 +42,7 @@ const allProjects: ProjectItem[] = [
     tools: ["REACT", "NODE.JS", "TAILWIND"],
     projectlink: "",
     img: "/images/chocolate.jpeg",
+    alt: "Chocolate POS retail billing and inventory dashboard built with React and Node.js",
   },
   {
     id: "04",
@@ -47,6 +51,7 @@ const allProjects: ProjectItem[] = [
     tools: ["REACT", "POSTGRESQL", "EXPRESS"],
     projectlink: "",
     img: "/images/abate.jpeg",
+    alt: "Abate AS clinical Electronic Medical Records web platform built with React and PostgreSQL",
   },
   {
     id: "05",
@@ -55,6 +60,7 @@ const allProjects: ProjectItem[] = [
     tools: ["NEXT.JS", "REACT", "AWS"],
     projectlink: "",
     img: "/images/swa.png",
+    alt: "SWA Diamonds luxury jewelry e-commerce storefront built with Next.js and React",
   },
   {
     id: "06",
@@ -63,6 +69,7 @@ const allProjects: ProjectItem[] = [
     tools: ["NEXT.JS", "TYPESCRIPT", "GSAP"],
     projectlink: "",
     img: "/images/velota.jpeg",
+    alt: "Velota high-speed analytical dashboard built with Next.js and TypeScript",
   },
 ];
 
@@ -125,7 +132,7 @@ export default function SelectedWorks() {
                 >
                   <Image
                     src={project.img}
-                    alt={project.title}
+                    alt={project.alt}
                     fill
                     unoptimized
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -185,7 +192,7 @@ export default function SelectedWorks() {
                 >
                   <Image
                     src={project.img}
-                    alt={project.title}
+                    alt={project.alt}
                     fill
                     unoptimized
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"

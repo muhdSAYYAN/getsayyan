@@ -24,6 +24,12 @@ export const selfData = {
 
   email: "sayyanelayodan@gmail.com",
   phone: "+91 8086232426",
+  phone_display: "+91 80862 32426",
+  whatsapp_url: "https://wa.me/918086232426",
+  uae_phone: "+971588103378",
+  uae_phone_display: "+971 58 810 3378",
+  uae_whatsapp_url: "https://wa.me/971588103378",
+  uae_service_area: "Dubai, United Arab Emirates",
   instagram: "getsayyan",
 
   roles: [

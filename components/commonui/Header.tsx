@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { usePathname, useRouter } from "next/navigation";
+import { Phone, MessageCircle } from "lucide-react";
 
 const Header = () => {
   const container = useRef<HTMLDivElement>(null);
@@ -40,7 +41,7 @@ const Header = () => {
   };
 
   return (
-    <section
+    <header
       id="header"
       className="w-full min-h-screen flex flex-col items-center justify-center text-center px-6 pt-28 md:pt-32 pb-10 relative"
     >
@@ -64,30 +65,35 @@ const Header = () => {
             <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
           </span>
           <span className="text-[10px] md:text-xs font-medium uppercase tracking-[0.2em] text-neutral-300">
-            Currently accepting new projects
+            Currently accepting new projects in UAE &amp; India
           </span>
         </div>
 
         <p className="text-xs md:text-sm tracking-[0.3em] text-neutral-400 mb-6 uppercase font-mono">
-          Freelance Web &amp; Software Developer in Kerala &bull; Malappuram &bull; Kozhikode &bull; Perinthalmanna &bull; UAE &bull; Dubai &bull; Saudi Arabia
+          React &bull; Next.js &bull; Full-Stack Software Engineering
         </p>
-        <h1 className="font-bold leading-[1.1] tracking-tighter">
-          <span className="block text-white text-5xl sm:text-6xl md:text-7xl lg:text-8xl">
-            Your Vision. Our Code.
+
+        <h1 className="font-bold leading-[1.08] tracking-tighter">
+          <span className="block text-white text-4xl sm:text-6xl md:text-7xl lg:text-8xl">
+            Freelance Web Developer
           </span>
-          <span className="block text-5xl sm:text-6xl md:text-7xl lg:text-8xl bg-gradient-to-r from-white via-neutral-300 to-neutral-600 bg-clip-text text-transparent pb-2 mt-2">
-            Exceptional Digital Experiences.
+          <span className="block text-4xl sm:text-6xl md:text-7xl lg:text-8xl bg-gradient-to-r from-white via-neutral-300 to-neutral-600 bg-clip-text text-transparent pb-2 mt-2">
+            in Dubai &amp; Kerala
           </span>
         </h1>
 
-        <p className="mt-8 max-w-2xl text-neutral-400 text-base md:text-lg leading-relaxed mx-auto">
-          As a Full Stack & Web Developer, I create high-end digital experiences
-          for brands that want to stand out. No templates, just pure custom
-          engineering.
+        <p className="mt-8 max-w-2xl text-neutral-300 text-base md:text-lg leading-relaxed mx-auto">
+          Custom websites, e-commerce platforms, and React / Next.js web apps
+          built for businesses across{" "}
+          <strong className="text-white">
+            Dubai, Abu Dhabi, Sharjah, UAE and Kerala
+          </strong>{" "}
+          (Malappuram, Kozhikode &amp; Perinthalmanna). No templates, just pure
+          custom engineering.
         </p>
 
-        <div className="mt-12 flex flex-col sm:flex-row gap-5">
-          {/* Primary Button */}
+        {/* Primary & Secondary Action Buttons */}
+        <div className="mt-10 flex flex-col sm:flex-row gap-5">
           <button
             onClick={() => scrollToSection("contact")}
             className="group relative px-10 py-4 overflow-hidden rounded-full border border-white/20 bg-white/10 backdrop-blur-xl transition-all hover:border-white/40 hover:bg-white/20"
@@ -98,7 +104,6 @@ const Header = () => {
             <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
           </button>
 
-          {/* Secondary Button */}
           <button
             onClick={() => scrollToSection("works")}
             className="px-10 py-4 rounded-full border border-white/5 bg-white/[0.03] backdrop-blur-sm text-neutral-300 font-medium transition-all hover:bg-white/10 hover:text-white"
@@ -106,8 +111,61 @@ const Header = () => {
             See My Work ↓
           </button>
         </div>
+
+        {/* Dual Contact Display: UAE (Dubai) & India (Kerala) side by side */}
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-3xl">
+          <div className="rounded-2xl border border-white/15 bg-white/[0.03] backdrop-blur-xl p-4 flex flex-col items-center sm:items-start gap-2.5 text-left">
+            <span className="text-xs font-mono uppercase tracking-wider text-neutral-400">
+              UAE (Dubai):{" "}
+              <strong className="text-white">+971 58 810 3378</strong>
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href="tel:+971588103378"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-black text-xs font-bold hover:bg-neutral-200 transition-colors"
+              >
+                <Phone className="w-3.5 h-3.5" />
+                Call UAE
+              </a>
+              <a
+                href="https://wa.me/971588103378"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 text-xs font-bold hover:bg-emerald-500/25 transition-colors"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                WhatsApp UAE
+              </a>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-white/15 bg-white/[0.03] backdrop-blur-xl p-4 flex flex-col items-center sm:items-start gap-2.5 text-left">
+            <span className="text-xs font-mono uppercase tracking-wider text-neutral-400">
+              India (Kerala):{" "}
+              <strong className="text-white">+91 80862 32426</strong>
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href="tel:+918086232426"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-bold hover:bg-white/20 transition-colors"
+              >
+                <Phone className="w-3.5 h-3.5" />
+                Call India
+              </a>
+              <a
+                href="https://wa.me/918086232426"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 text-xs font-bold hover:bg-emerald-500/25 transition-colors"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                WhatsApp India
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
-    </section>
+    </header>
   );
 };
 

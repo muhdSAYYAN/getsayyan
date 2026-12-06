@@ -1,18 +1,51 @@
-import { Inter, Cutive_Mono } from "next/font/google";
 import localFont from "next/font/local";
 
-// Inter & Mono (Google fonts)
-export const inter = Inter({
+// Inter & Mono (self-hosted WOFF2 via next/font/local for reliable Turbopack builds)
+export const inter = localFont({
+  src: [
+    {
+      path: "./assets/fonts/inter-latin.woff2",
+      weight: "100 900",
+      style: "normal",
+    },
+  ],
   variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["300","400","500","600","700"],
   display: "swap",
 });
 
-export const mono = Cutive_Mono({
-  weight: "400",
+export const mono = localFont({
+  src: [
+    {
+      path: "./assets/fonts/cutive-mono-latin.woff2",
+      weight: "400",
+      style: "normal",
+    },
+  ],
   variable: "--font-mono",
-  subsets: ["latin"],
+  display: "swap",
+});
+
+export const geistSans = localFont({
+  src: [
+    {
+      path: "./assets/fonts/geist-sans-latin.woff2",
+      weight: "100 900",
+      style: "normal",
+    },
+  ],
+  variable: "--font-geist-sans",
+  display: "swap",
+});
+
+export const geistMono = localFont({
+  src: [
+    {
+      path: "./assets/fonts/geist-mono-latin.woff2",
+      weight: "100 900",
+      style: "normal",
+    },
+  ],
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
@@ -41,6 +74,7 @@ export const quentine = localFont({
   variable: "--font-quentine",
   display: "swap",
 });
+
 // amber (local font)
 export const amber = localFont({
   src: [

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Navbar } from "@/components/commonui/Navbar";
 import { Footer } from "@/components/commonui/Footer";
 import { CheckCircle2, ArrowRight, ExternalLink } from "lucide-react";
+import CaseStudyRelatedServices from "@/components/commonui/CaseStudyRelatedServices";
 
 
 export const metadata: Metadata = {
@@ -164,6 +165,8 @@ export default function QintGroupCaseStudy() {
             Build an Engineering Web App <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
+
+        <CaseStudyRelatedServices />
       </main>
 
       <Footer />

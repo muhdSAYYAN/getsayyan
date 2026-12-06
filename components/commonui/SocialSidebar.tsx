@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import {
   FaWhatsapp,
@@ -11,17 +11,7 @@ import {
 } from "react-icons/fa6";
 import { selfData } from "@/components/Constants/SelfData";
 
-const socialLinks = [
-  {
-    id: "whatsapp",
-    label: "WhatsApp",
-    href: `https://wa.me/${selfData.phone.replace(/[^0-9]/g, "")}`,
-    color: "#25D366",
-    glow: "0 0 18px rgba(37, 211, 102, 0.55)",
-    borderHover: "rgba(37, 211, 102, 0.35)",
-    Icon: FaWhatsapp,
-    external: true,
-  },
+const simpleLinks = [
   {
     id: "instagram",
     label: "Instagram",
@@ -42,24 +32,14 @@ const socialLinks = [
     Icon: FaEnvelope,
     external: false,
   },
-  {
-    id: "call",
-    label: "Call",
-    href: `tel:${selfData.phone.replace(/\s/g, "")}`,
-    color: "#a78bfa",
-    glow: "0 0 18px rgba(167, 139, 250, 0.55)",
-    borderHover: "rgba(167, 139, 250, 0.35)",
-    Icon: FaPhone,
-    external: false,
-  },
 ];
 
 export const SocialSidebar = () => {
   const sidebarRef = useRef<HTMLDivElement>(null);
   const iconsRef = useRef<(HTMLElement | null)[]>([]);
+  const [openChooser, setOpenChooser] = useState<"whatsapp" | "call" | null>(null);
 
   useEffect(() => {
-    // Entrance: slide in from far right
     if (sidebarRef.current) {
       gsap.fromTo(
         sidebarRef.current,
@@ -68,7 +48,6 @@ export const SocialSidebar = () => {
       );
     }
 
-    // Icons: stagger bounce-in
     const validIcons = iconsRef.current.filter(Boolean);
     gsap.fromTo(
       validIcons,
@@ -84,7 +63,6 @@ export const SocialSidebar = () => {
       },
     );
 
-    // Continuous gentle float (up–down)
     gsap.to(sidebarRef.current, {
       y: -8,
       duration: 3,
@@ -92,19 +70,25 @@ export const SocialSidebar = () => {
       yoyo: true,
       repeat: -1,
     });
+
+    const handleClickOutside = (e: MouseEvent) => {
+      if (sidebarRef.current && !sidebarRef.current.contains(e.target as Node)) {
+        setOpenChooser(null);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const handleMouseEnter = (index: number) => {
-    const el = iconsRef.current[index];
+  const handleBtnEnter = (el: HTMLElement | null, glow: string, borderHover: string) => {
     if (!el) return;
     gsap.to(el, { scale: 1.2, duration: 0.2, ease: "back.out(2.5)" });
-    el.style.boxShadow = socialLinks[index].glow;
-    el.style.borderColor = socialLinks[index].borderHover;
+    el.style.boxShadow = glow;
+    el.style.borderColor = borderHover;
     el.style.background = "rgba(255,255,255,0.1)";
   };
 
-  const handleMouseLeave = (index: number) => {
-    const el = iconsRef.current[index];
+  const handleBtnLeave = (el: HTMLElement | null) => {
     if (!el) return;
     gsap.to(el, { scale: 1, duration: 0.2, ease: "power2.out" });
     el.style.boxShadow = "none";
@@ -119,7 +103,6 @@ export const SocialSidebar = () => {
   return (
     <>
       <style>{`
-        /* Glass pill wrapper */
         .ss-glass-pill {
           background: linear-gradient(
             160deg,
@@ -136,7 +119,6 @@ export const SocialSidebar = () => {
             inset 0 -1px 0 rgba(0, 0, 0, 0.15);
         }
 
-        /* Individual icon button */
         .ss-icon-btn {
           position: relative;
           display: flex;
@@ -152,7 +134,6 @@ export const SocialSidebar = () => {
           transition: background 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
         }
 
-        /* CSS tooltip using data-tooltip */
         .ss-icon-btn::after {
           content: attr(data-tooltip);
           position: absolute;
@@ -182,7 +163,6 @@ export const SocialSidebar = () => {
           transform: translateY(-50%) translateX(0px);
         }
 
-        /* Bottom decorative line */
         .ss-bottom-line {
           width: 1px;
           height: 30px;
@@ -199,7 +179,66 @@ export const SocialSidebar = () => {
         style={{ top: "75%", transform: "translateY(-50%)" }}
       >
         <div className="ss-glass-pill flex flex-col items-center gap-[11px] px-[10px] pt-[12px] pb-[8px] rounded-[22px]">
-          {socialLinks.map(({ id, label, href, color, Icon, external }, i) => (
+          {/* WhatsApp UAE / India Chooser */}
+          <div className="relative">
+            <button
+              type="button"
+              id="social-whatsapp"
+              data-tooltip="WhatsApp (UAE / India)"
+              aria-label="WhatsApp UAE or India"
+              aria-expanded={openChooser === "whatsapp"}
+              ref={(el) => {
+                iconsRef.current[0] = el;
+              }}
+              className="ss-icon-btn"
+              style={{ color: "#25D366" }}
+              onClick={() =>
+                setOpenChooser((prev) => (prev === "whatsapp" ? null : "whatsapp"))
+              }
+              onMouseEnter={(e) =>
+                handleBtnEnter(
+                  e.currentTarget,
+                  "0 0 18px rgba(37, 211, 102, 0.55)",
+                  "rgba(37, 211, 102, 0.35)",
+                )
+              }
+              onMouseLeave={(e) => handleBtnLeave(e.currentTarget)}
+            >
+              <FaWhatsapp size={16} />
+            </button>
+
+            {openChooser === "whatsapp" && (
+              <div className="absolute right-[calc(100%+12px)] top-1/2 -translate-y-1/2 w-56 rounded-2xl bg-[#0e0e14]/95 backdrop-blur-xl border border-white/15 p-2 shadow-2xl flex flex-col gap-1.5 z-50">
+                <a
+                  href={selfData.uae_whatsapp_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpenChooser(null)}
+                  className="flex flex-col px-3 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 transition-colors"
+                >
+                  <span className="text-xs font-bold text-white">WhatsApp UAE</span>
+                  <span className="text-[10px] font-mono text-emerald-300">
+                    {selfData.uae_phone_display}
+                  </span>
+                </a>
+                <a
+                  href={selfData.whatsapp_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpenChooser(null)}
+                  className="flex flex-col px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+                >
+                  <span className="text-xs font-bold text-white">WhatsApp India</span>
+                  <span className="text-[10px] font-mono text-neutral-300">
+                    {selfData.phone_display}
+                  </span>
+                </a>
+              </div>
+            )}
+          </div>
+
+          {/* Instagram & Email */}
+          {simpleLinks.map(({ id, label, href, color, glow, borderHover, Icon, external }, i) => (
             <a
               key={id}
               id={`social-${id}`}
@@ -208,47 +247,88 @@ export const SocialSidebar = () => {
               target={external ? "_blank" : undefined}
               rel={external ? "noopener noreferrer" : undefined}
               ref={(el) => {
-                iconsRef.current[i] = el;
+                iconsRef.current[i + 1] = el;
               }}
               className="ss-icon-btn"
               style={{ color }}
-              onMouseEnter={() => handleMouseEnter(i)}
-              onMouseLeave={() => handleMouseLeave(i)}
+              onMouseEnter={(e) => handleBtnEnter(e.currentTarget, glow, borderHover)}
+              onMouseLeave={(e) => handleBtnLeave(e.currentTarget)}
               aria-label={label}
             >
               <Icon size={15} />
             </a>
           ))}
 
+          {/* Call UAE / India Chooser */}
+          <div className="relative">
+            <button
+              type="button"
+              id="social-call"
+              data-tooltip="Call (UAE / India)"
+              aria-label="Call UAE or India"
+              aria-expanded={openChooser === "call"}
+              ref={(el) => {
+                iconsRef.current[3] = el;
+              }}
+              className="ss-icon-btn"
+              style={{ color: "#a78bfa" }}
+              onClick={() =>
+                setOpenChooser((prev) => (prev === "call" ? null : "call"))
+              }
+              onMouseEnter={(e) =>
+                handleBtnEnter(
+                  e.currentTarget,
+                  "0 0 18px rgba(167, 139, 250, 0.55)",
+                  "rgba(167, 139, 250, 0.35)",
+                )
+              }
+              onMouseLeave={(e) => handleBtnLeave(e.currentTarget)}
+            >
+              <FaPhone size={15} />
+            </button>
+
+            {openChooser === "call" && (
+              <div className="absolute right-[calc(100%+12px)] top-1/2 -translate-y-1/2 w-56 rounded-2xl bg-[#0e0e14]/95 backdrop-blur-xl border border-white/15 p-2 shadow-2xl flex flex-col gap-1.5 z-50">
+                <a
+                  href={`tel:${selfData.uae_phone}`}
+                  onClick={() => setOpenChooser(null)}
+                  className="flex flex-col px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition-colors"
+                >
+                  <span className="text-xs font-bold text-white">Call UAE (Dubai)</span>
+                  <span className="text-[10px] font-mono text-neutral-300">
+                    {selfData.uae_phone_display}
+                  </span>
+                </a>
+                <a
+                  href={`tel:${selfData.phone.replace(/\s/g, "")}`}
+                  onClick={() => setOpenChooser(null)}
+                  className="flex flex-col px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+                >
+                  <span className="text-xs font-bold text-white">Call India (Kerala)</span>
+                  <span className="text-[10px] font-mono text-neutral-300">
+                    {selfData.phone_display}
+                  </span>
+                </a>
+              </div>
+            )}
+          </div>
+
           <button
             onClick={scrollToTop}
             data-tooltip="Scroll to Top"
             ref={(el) => {
-              iconsRef.current[socialLinks.length] = el;
+              iconsRef.current[4] = el;
             }}
             className="ss-icon-btn mt-1"
             style={{ color: "#ffffff" }}
-            onMouseEnter={(e) => {
-              gsap.to(e.currentTarget, {
-                scale: 1.2,
-                duration: 0.2,
-                ease: "back.out(2.5)",
-              });
-              e.currentTarget.style.boxShadow =
-                "0 0 18px rgba(255, 255, 255, 0.4)";
-              e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.3)";
-              e.currentTarget.style.background = "rgba(255,255,255,0.1)";
-            }}
-            onMouseLeave={(e) => {
-              gsap.to(e.currentTarget, {
-                scale: 1,
-                duration: 0.2,
-                ease: "power2.out",
-              });
-              e.currentTarget.style.boxShadow = "none";
-              e.currentTarget.style.borderColor = "rgba(255,255,255,0.10)";
-              e.currentTarget.style.background = "rgba(255,255,255,0.05)";
-            }}
+            onMouseEnter={(e) =>
+              handleBtnEnter(
+                e.currentTarget,
+                "0 0 18px rgba(255, 255, 255, 0.4)",
+                "rgba(255, 255, 255, 0.3)",
+              )
+            }
+            onMouseLeave={(e) => handleBtnLeave(e.currentTarget)}
             aria-label="Scroll to Top"
           >
             <FaArrowUp size={15} />

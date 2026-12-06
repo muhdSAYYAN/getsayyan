@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Navbar } from "@/components/commonui/Navbar";
 import { Footer } from "@/components/commonui/Footer";
 import { CheckCircle2, ArrowRight } from "lucide-react";
+import CaseStudyRelatedServices from "@/components/commonui/CaseStudyRelatedServices";
 
 
 
@@ -138,6 +139,8 @@ export default function SwaDiamondsCaseStudy() {
             → Build a Luxury E-Commerce Platform <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
+
+        <CaseStudyRelatedServices />
       </main>
 
       <Footer />

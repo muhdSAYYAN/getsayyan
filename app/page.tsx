@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Header from "@/components/commonui/Header";
 import { Navbar } from "@/components/commonui/Navbar";
 import { Suspense } from "react";
@@ -6,18 +7,37 @@ import ContactSection from "@/components/commonui/ContactSection";
 import WorksSection from "@/components/commonui/WorksSection";
 import Services from "@/components/commonui/Services";
 import Testimonials from "@/components/commonui/Testimonials";
+import DubaiUaeSection from "@/components/commonui/DubaiUaeSection";
+import FaqAccordion from "@/components/commonui/FaqAccordion";
 import { Footer } from "@/components/commonui/Footer";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "Freelance Web Developer in Dubai & Kerala | Sayyan – React & Next.js",
+  },
+  description:
+    "Hire a freelance web developer in Dubai & Kerala. Custom websites, e-commerce & web apps in React/Next.js. UAE: +971 58 810 3378 | India: +91 80862 32426.",
+  alternates: {
+    canonical: "https://getsayyan.com",
+  },
+};
 
 const homeSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://getsayyan.com" },
+      ],
+    },
+    {
       "@type": "WebSite",
       "@id": "https://getsayyan.com/#website",
       url: "https://getsayyan.com",
-      name: "Sayyan – Freelance Web & Software Developer in Kerala | UAE, Dubai, Saudi Arabia",
+      name: "Sayyan – Freelance Web Developer in Dubai & Kerala",
       description:
-        "Top freelance web and software developer in Malappuram, Kozhikode, Perinthalmanna, Kerala. Serving clients in UAE, Dubai, Abu Dhabi, and Saudi Arabia. Expert in Next.js, React, MERN stack.",
+        "Freelance web developer in Dubai, UAE & Kerala (Malappuram, Kozhikode, Perinthalmanna) specializing in React, Next.js, e-commerce, and custom web applications.",
       publisher: {
         "@type": "ProfessionalService",
         "@id": "https://getsayyan.com/#business",
@@ -38,58 +58,50 @@ const homeSchema = {
       mainEntity: [
         {
           "@type": "Question",
-          name: "Who is Sayyan and what web development services do you provide?",
+          name: "Do you work with Dubai & UAE clients?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Sayyan (Muhammed Sayyan E) is a top freelance web and software developer based in Manjeri, Malappuram, Kerala. He builds custom high-performance web applications, e-commerce storefronts, POS dashboards, clinical EMR systems, and RESTful API solutions using React, Next.js, Node.js, and MongoDB for clients in Malappuram, Kozhikode, Perinthalmanna, Kerala, India, UAE, Dubai, Abu Dhabi, and Saudi Arabia.",
+            text: "Yes. Sayyan actively works with startups, SMEs, and enterprises across Dubai, Abu Dhabi, Sharjah, and the wider UAE. You can contact him directly on UAE WhatsApp/Phone at +971 58 810 3378 or India at +91 80862 32426, and collaborate directly with the developer writing your code.",
           },
         },
         {
           "@type": "Question",
-          name: "Are you a freelance web developer in Malappuram or Kozhikode?",
+          name: "How much does a website cost in Dubai (AED)?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes! Sayyan is a freelance web developer and software developer based in Manjeri, Malappuram, Kerala. He serves clients across Malappuram, Kozhikode (Calicut), Perinthalmanna, Tirur, Manjeri and all of Kerala. In-person meetings are available in Malappuram and Kozhikode districts.",
+            text: "Projects are billed on a transparent, fixed-fee AED milestone basis. High-converting business websites start from AED 1,500–2,500, custom React/Next.js web applications range from AED 3,500–8,000, and custom e-commerce storefronts or SaaS platforms start from AED 5,000+ depending on features and integrations.",
           },
         },
         {
           "@type": "Question",
-          name: "Do you work with clients in UAE, Dubai, Abu Dhabi, or Saudi Arabia?",
+          name: "Do you offer online meetings in Dubai time (GST)?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Absolutely. Sayyan actively works as a remote freelance web developer and software developer for clients in UAE, Dubai, Abu Dhabi, Sharjah, Saudi Arabia (Riyadh, Jeddah, Dammam), and across the GCC. Communication is WhatsApp-first with flexible time zones. As a Kerala-based freelancer, he offers world-class quality at competitive rates for Middle East clients.",
+            text: "Yes. Because India (IST) is only 1.5 hours ahead of UAE/Dubai time (GST), my schedule aligns smoothly with Dubai business hours (9:00 AM – 7:00 PM GST). Regular Google Meet, Zoom, and WhatsApp check-ins are scheduled in Dubai time.",
           },
         },
         {
           "@type": "Question",
-          name: "How much does a custom website or web application cost in Kerala?",
+          name: "What is the typical website delivery time?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Projects are billed on a clear, fixed-fee basis with zero hidden costs. Simple business landing pages start from affordable rates, while comprehensive custom full-stack web applications and platforms are quoted based on specific architecture and feature requirements.",
+            text: "A custom business website or landing page is delivered in 7 to 14 days. Custom Next.js web portals and e-commerce platforms typically take 3 to 5 weeks, while complex full-stack SaaS, POS, or EMR applications take 4 to 8 weeks with weekly staging demos.",
           },
         },
         {
           "@type": "Question",
-          name: "What is the best way to hire a freelance web developer in Kerala for my Dubai or UAE business?",
+          name: "Do you also serve clients in Kerala & India?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Simply WhatsApp or contact Sayyan directly at +91 80862 32426. He specializes in serving Kerala-based businesses and GCC/UAE clients remotely. With overlapping working hours, transparent fixed pricing, and direct 1-on-1 communication — no middlemen — you get a dedicated freelance developer for your UAE, Dubai, or Abu Dhabi project.",
+            text: "Yes. Sayyan's studio is located near Kacherippadi Stand, Manjeri, Malappuram, Kerala 676123, India (+91 80862 32426). In-person meetings are available across Malappuram, Kozhikode (Calicut), and Perinthalmanna, alongside remote collaboration across India.",
           },
         },
         {
           "@type": "Question",
-          name: "Where is your office located in Kerala?",
+          name: "Do you provide post-launch support & maintenance?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "The office is located near Kacherippadi Stand, Kacherippadi, Manjeri, Malappuram, Kerala 676123, India. Available for in-person meetings across Malappuram and Kozhikode districts, including Perinthalmanna, Tirur, Calicut, and surrounding areas.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Can you build a website for my business in Perinthalmanna or Kozhikode?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes! Sayyan serves businesses throughout Northern Kerala including Perinthalmanna, Kozhikode (Calicut), Malappuram, Manjeri, Tirur, Ponnani, and beyond. He builds custom business websites, e-commerce platforms, and web applications tailored for local Kerala businesses.",
+            text: "Yes. Ongoing maintenance packages cover security updates, server/CDN monitoring, Core Web Vitals optimization, and new feature development for both UAE and Indian clients.",
           },
         },
       ],
@@ -110,7 +122,9 @@ export default function Home() {
         <About />
         <Services />
         <WorksSection />
+        <DubaiUaeSection />
         <Testimonials />
+        <FaqAccordion />
         <Suspense fallback={<div className="py-20 text-center text-white/20">Loading contact form...</div>}>
           <ContactSection />
         </Suspense>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Navbar } from "@/components/commonui/Navbar";
 import { Footer } from "@/components/commonui/Footer";
 import { ArrowRight } from "lucide-react";
+import CaseStudyRelatedServices from "@/components/commonui/CaseStudyRelatedServices";
 
 export const metadata: Metadata = {
   title: "Web Development Case Studies, Kerala & GCC",
@@ -176,6 +177,8 @@ export default function CaseStudiesPage() {
             </div>
           ))}
         </div>
+
+        <CaseStudyRelatedServices />
       </main>
 
       <Footer />

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/commonui/Navbar";
 import { Footer } from "@/components/commonui/Footer";
-import { CheckCircle2, ArrowRight } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
+import DualContactCta from "@/components/commonui/DualContactCta";
 
 
 export const metadata: Metadata = {
@@ -231,16 +232,16 @@ export default function WebDeveloperKeralaPage() {
           </ul>
         </div>
 
-        <div className="text-center pt-8 border-t border-white/10">
+        <div className="text-center">
           <p className="text-neutral-400 mb-6 text-sm">
             Looking for a freelance web developer in Malappuram, Kozhikode, or Perinthalmanna? Let's talk.
           </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-3 px-10 py-5 bg-white text-black font-bold uppercase tracking-widest rounded-full hover:bg-neutral-200 transition-all shadow-[0_0_30px_rgba(255,255,255,0.15)]"
-          >
-            → Hire a Web Developer in Kerala <ArrowRight className="w-4 h-4" />
-          </Link>
+          <DualContactCta
+            variant="india-primary"
+            primaryLabel="Hire a Web Developer in Kerala"
+            secondaryLinkHref="/web-developer-dubai"
+            secondaryLinkLabel="Dubai & UAE Services"
+          />
         </div>
       </main>
 
