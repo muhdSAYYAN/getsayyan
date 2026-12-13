@@ -50,6 +50,15 @@ const caseStudiesSchema = {
 
 const caseStudies = [
   {
+    slug: "two-phase-heat-transfer-lab",
+    title: "Two-Phase Heat Transfer Lab (NIT Calicut)",
+    headline: "Academic Research Laboratory & Sponsored R&D Platform",
+    desc: "Official digital portal for Dr. Sujith Kumar C.S.'s Two-Phase Heat Transfer Research Laboratory at NIT Calicut—featuring citation impact metrics, 5 research domains, ISRO/SPARC/ANRF/DST project directories, and lab setup showcases.",
+    tools: ["Next.js", "TypeScript", "Tailwind CSS", "React"],
+    img: "/images/sujithkumarcs.jpg",
+    alt: "Two-Phase Heat Transfer Research Laboratory web platform for NIT Calicut built with Next.js",
+  },
+  {
     slug: "vazhayil-natural",
     title: "Vazhayil Natural Platform",
     headline: "Eco-Tech & Decentralized Waste Management Platform",

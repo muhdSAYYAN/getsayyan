@@ -19,6 +19,15 @@ export interface ProjectItem {
 const allProjects: ProjectItem[] = [
   {
     id: "01",
+    title: "TWO-PHASE HEAT TRANSFER LAB | NIT CALICUT",
+    slug: "two-phase-heat-transfer-lab",
+    tools: ["NEXT.JS", "TYPESCRIPT", "TAILWIND"],
+    projectlink: "https://sujithkumarcs.com/",
+    img: "/images/sujithkumarcs.jpg",
+    alt: "Two-Phase Heat Transfer Research Laboratory web platform for Dr. Sujith Kumar C.S. at NIT Calicut built with Next.js",
+  },
+  {
+    id: "02",
     title: "VAZHAYIL NATURAL | ECO-TECH PORTAL",
     slug: "vazhayil-natural",
     tools: ["NEXT.JS", "TYPESCRIPT", "TAILWIND"],
@@ -27,7 +36,7 @@ const allProjects: ProjectItem[] = [
     alt: "Vazhayil Natural eco-tech web platform built with Next.js and Tailwind CSS",
   },
   {
-    id: "02",
+    id: "03",
     title: "QINT GROUP | MEP & HANDOVER PORTAL",
     slug: "qint-group",
     tools: ["NEXT.JS", "TYPESCRIPT", "TAILWIND"],
@@ -36,7 +45,7 @@ const allProjects: ProjectItem[] = [
     alt: "QINT Group GCC engineering and MEP handover management portal built with Next.js",
   },
   {
-    id: "03",
+    id: "04",
     title: "CHOCOLATE POS | RETAIL SYSTEM",
     slug: "chocolate-pos-dashboard",
     tools: ["REACT", "NODE.JS", "TAILWIND"],
@@ -45,7 +54,7 @@ const allProjects: ProjectItem[] = [
     alt: "Chocolate POS retail billing and inventory dashboard built with React and Node.js",
   },
   {
-    id: "04",
+    id: "05",
     title: "ABATE AS | CLINICAL EMR",
     slug: "abate-emr-platform",
     tools: ["REACT", "POSTGRESQL", "EXPRESS"],
@@ -54,7 +63,7 @@ const allProjects: ProjectItem[] = [
     alt: "Abate AS clinical Electronic Medical Records web platform built with React and PostgreSQL",
   },
   {
-    id: "05",
+    id: "06",
     title: "SWA DIAMONDS | E-COMMERCE",
     slug: "swa-diamonds",
     tools: ["NEXT.JS", "REACT", "AWS"],
@@ -63,7 +72,7 @@ const allProjects: ProjectItem[] = [
     alt: "SWA Diamonds luxury jewelry e-commerce storefront built with Next.js and React",
   },
   {
-    id: "06",
+    id: "07",
     title: "VELOTA | ANALYTICS PORTAL",
     slug: "velota",
     tools: ["NEXT.JS", "TYPESCRIPT", "GSAP"],
