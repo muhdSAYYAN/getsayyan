@@ -174,6 +174,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     // Case Study Subpages
     {
+      path: "/case-studies/two-phase-heat-transfer-lab",
+      file: "app/case-studies/two-phase-heat-transfer-lab/page.tsx",
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    },
+    {
       path: "/case-studies/vazhayil-natural",
       file: "app/case-studies/vazhayil-natural/page.tsx",
       changeFrequency: "monthly" as const,

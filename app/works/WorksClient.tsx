@@ -13,6 +13,17 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 const detailedProjects = [
   {
     id: "01",
+    title: "TWO-PHASE HEAT TRANSFER LAB",
+    category: "NIT Calicut Research Laboratory Portal",
+    desc: "Official academic research web platform for the Two-Phase Heat Transfer Research Laboratory led by Dr. Sujith Kumar C.S. at NIT Calicut. Features a citation impact dashboard (1,281+ citations, 41 journal articles, 5 patents), 5 core research domains, filterable ISRO/SPARC/ANRF/DST sponsored R&D project tables, lab equipment showcases, publications, and workshop gallery.",
+    tools: ["Next.js", "TypeScript", "Tailwind CSS", "React"],
+    img: "/images/sujithkumarcs.jpg",
+    link: "/case-studies/two-phase-heat-transfer-lab",
+    projectlink: "https://sujithkumarcs.com/",
+    color: "from-blue-500/20 to-transparent",
+  },
+  {
+    id: "02",
     title: "VAZHAYIL NATURAL",
     category: "Eco-Tech & Organic Waste Management",
     desc: "A modern biological solutions web platform engineered for Vazhayil Natural Private Limited. Features interactive product showcases for Easy Composter Inoculum, step-by-step biological composting workflows, customer trust metrics, and direct WhatsApp commerce integration.",
@@ -23,7 +34,7 @@ const detailedProjects = [
     color: "from-emerald-500/20 to-transparent",
   },
   {
-    id: "02",
+    id: "03",
     title: "QINT GROUP",
     category: "MEP Testing, HVAC & Handover Management",
     desc: "An integrated engineering web platform engineered for QINT Group KSA. Features technical showcases for MEP Testing, TAB, HVAC Commissioning, Acoustic Spray, and building handover management across Saudi Arabia.",
@@ -34,7 +45,7 @@ const detailedProjects = [
     color: "from-indigo-500/20 to-transparent",
   },
   {
-    id: "03",
+    id: "04",
     title: "CHOCOLATE POS DASHBOARD",
     category: "Retail Tech & Web Application",
     desc: "A comprehensive point-of-sale system and dashboard built specifically for a high-traffic chocolate shop. Features real-time inventory management, sales tracking, staff performance metrics, and seamless checkout integrations to handle complex retail flows.",
@@ -45,7 +56,7 @@ const detailedProjects = [
     color: "from-orange-500/20 to-transparent",
   },
   {
-    id: "04",
+    id: "05",
     title: "ABATE AS",
     category: "Healthcare EMR",
     desc: "A fully digital Electronic Medical Records (EMR) platform developed to modernize clinic operations. Features secure patient data tracking, appointment scheduling engines, billing integration, and specialized modules for doctors to input prescriptions rapidly.",
@@ -56,7 +67,7 @@ const detailedProjects = [
     color: "from-blue-500/20 to-transparent",
   },
   {
-    id: "05",
+    id: "06",
     title: "SWA DIAMONDS",
     category: "E-Commerce & High-End Branding",
     desc: "A breathtaking digital storefront and catalog for a luxury diamond jewelry brand. Crafted with meticulous attention to detail to ensure high-resolution imagery loads flawlessly, backed by a powerful CMS for real-time jewelry stock updates.",
@@ -67,7 +78,7 @@ const detailedProjects = [
     color: "from-purple-500/20 to-transparent",
   },
   {
-    id: "06",
+    id: "07",
     title: "VELOTA",
     category: "Analytics Dashboard & Static Platform",
     desc: "A versatile dashboard interface and accompanying lightning-fast static website. Engineered for maximum performance to deliver near-instant page load times while providing the client robust internal analytics tools.",
