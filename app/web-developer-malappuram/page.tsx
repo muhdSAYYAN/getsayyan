@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/commonui/Navbar";
 import { Footer } from "@/components/commonui/Footer";
-import { CheckCircle2, ArrowRight } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
+import DualContactCta from "@/components/commonui/DualContactCta";
 
 export const metadata: Metadata = {
   title: "Freelance Web Developer in Malappuram | Software Developer Malappuram | Sayyan",
@@ -202,24 +203,16 @@ export default function WebDeveloperMalappuramPage() {
         </div>
 
         {/* CTA */}
-        <div className="text-center pt-8 border-t border-white/10">
+        <div className="text-center">
           <p className="text-neutral-400 mb-6 text-sm">
             Need a freelance web developer in Malappuram? Let's discuss your project today.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-3 px-10 py-5 bg-white text-black font-bold uppercase tracking-widest rounded-full hover:bg-neutral-200 transition-all shadow-[0_0_30px_rgba(255,255,255,0.15)]"
-            >
-              → Hire Me in Malappuram <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/web-developer-kerala"
-              className="inline-flex items-center gap-3 px-8 py-4 border border-white/20 text-white/70 font-mono text-xs uppercase tracking-widest rounded-full hover:border-white/50 hover:text-white transition-all"
-            >
-              All Kerala Services
-            </Link>
-          </div>
+          <DualContactCta
+            variant="india-primary"
+            primaryLabel="Hire Me in Malappuram"
+            secondaryLinkHref="/web-developer-kerala"
+            secondaryLinkLabel="All Kerala Services"
+          />
         </div>
       </main>
 

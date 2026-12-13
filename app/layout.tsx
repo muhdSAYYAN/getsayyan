@@ -1,20 +1,9 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { inter, mono, nasalization, quentine } from "@/app/font";
+import { inter, mono, geistSans, geistMono, nasalization, quentine } from "@/app/font";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/commonui/SmoothScrollProvider";
 import { Background } from "@/components/commonui/Background";
 import SocialSidebar from "@/components/commonui/SocialSidebar";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 // ── SITE-WIDE CONSTANTS ───────────────────────────────────────────────────
 export const SITE_URL = "https://getsayyan.com";
@@ -24,6 +13,10 @@ export const PHONE_DISPLAY = "+91 80862 32426";
 export const EMAIL = "sayyanelayodan@gmail.com";
 export const FOUNDER_NAME = "Muhammed Sayyan E";
 export const WHATSAPP_URL = "https://wa.me/918086232426";
+export const UAE_PHONE = "+971588103378";
+export const UAE_PHONE_DISPLAY = "+971 58 810 3378";
+export const UAE_WHATSAPP_URL = "https://wa.me/971588103378";
+export const UAE_LOCATION = "Dubai, United Arab Emirates";
 export const INSTAGRAM_URL = "https://instagram.com/getsayyan";
 export const LINKEDIN_URL = "https://in.linkedin.com/in/sayyan-muhammed-bb8105282";
 export const GITHUB_URL = "https://github.com/muhdSAYYAN";
@@ -35,12 +28,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default: "Freelance Web & Software Developer in Kerala | Malappuram, Kozhikode, Perinthalmanna | UAE, Dubai, Saudi Arabia | Sayyan",
-    template: "%s | Sayyan – Freelance Developer Kerala & GCC",
+    default: "Freelance Web Developer in Dubai & Kerala | Sayyan – React & Next.js",
+    template: "%s | Sayyan",
   },
 
   description:
-    "Freelance web & software developer based in Malappuram, Kerala. Serving clients in Kozhikode, Perinthalmanna, Manjeri, Dubai, Abu Dhabi, UAE & Saudi Arabia. Expert in React, Next.js & MERN stack. Hire a top freelance developer now.",
+    "Hire a freelance web developer in Dubai & Kerala. Custom websites, e-commerce & web apps in React/Next.js. UAE: +971 58 810 3378 | India: +91 80862 32426.",
 
   keywords: [
     // Kerala locations
@@ -66,15 +59,21 @@ export const metadata: Metadata = {
     "MERN stack developer Kerala",
     "full stack developer Kerala",
     "full stack developer Malappuram",
-    // UAE & GCC
+    // UAE & Dubai
+    "freelance web developer in Dubai",
     "web developer UAE",
     "web developer Dubai",
     "web developer Abu Dhabi",
+    "web developer Sharjah",
     "freelance web developer Dubai",
     "freelance developer UAE",
     "freelance software developer Dubai",
     "hire web developer UAE",
     "hire freelance developer Dubai",
+    "ecommerce website development Dubai",
+    "react nextjs developer Dubai",
+    "mobile app developer Dubai",
+    "website development cost Dubai",
     "web developer Saudi Arabia",
     "freelance developer Saudi Arabia",
     "web development company UAE",
@@ -97,12 +96,19 @@ export const metadata: Metadata = {
     canonical: SITE_URL,
   },
 
+  other: {
+    "geo.region": "IN-KL",
+    "geo.placename": "Manjeri, Kerala",
+    "geo.position": "11.1104106;76.1205454",
+    ICBM: "11.1104106, 76.1205454",
+  },
+
   openGraph: {
-    title: "Freelance Web & Software Developer in Kerala, UAE & Saudi Arabia | Sayyan",
+    title: "Freelance Web Developer in Dubai & Kerala | Sayyan – React & Next.js",
     description:
-      "Top freelance web & software developer in Malappuram, Kozhikode, Perinthalmanna, Kerala — serving UAE, Dubai, Abu Dhabi & Saudi Arabia. React, Next.js & MERN stack expert.",
+      "Hire a freelance web developer in Dubai & Kerala. Custom websites, e-commerce & web apps in React/Next.js. UAE: +971 58 810 3378 | India: +91 80862 32426.",
     url: SITE_URL,
-    siteName: "Sayyan – Freelance Developer Kerala & GCC",
+    siteName: "Sayyan – Freelance Developer Dubai & Kerala",
     locale: "en_IN",
     type: "website",
     images: [
@@ -110,16 +116,16 @@ export const metadata: Metadata = {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Sayyan – Freelance Web & Software Developer in Malappuram, Kerala | UAE, Dubai, Saudi Arabia",
+        alt: "Sayyan – Freelance Web Developer in Dubai & Kerala | React & Next.js",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Freelance Web & Software Developer in Kerala | UAE, Dubai, Saudi Arabia | Sayyan",
+    title: "Freelance Web Developer in Dubai & Kerala | Sayyan – React & Next.js",
     description:
-      "Top freelance web & software developer in Malappuram, Kozhikode, Perinthalmanna, Kerala — serving UAE, Dubai, Abu Dhabi & Saudi Arabia. React, Next.js & MERN.",
+      "Hire a freelance web developer in Dubai & Kerala. Custom websites, e-commerce & web apps in React/Next.js. UAE: +971 58 810 3378 | India: +91 80862 32426.",
     images: [OG_IMAGE],
   },
 
@@ -306,6 +312,95 @@ const websiteSchema = {
   publisher: { "@id": `${SITE_URL}/#business` },
 };
 
+const dubaiServiceSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": `${SITE_URL}/#business-uae`,
+  name: "Sayyan Web Solutions – Dubai & UAE",
+  alternateName: "Sayyan | Freelance Web Developer in Dubai",
+  url: `${SITE_URL}/web-developer-dubai`,
+  image: OG_IMAGE,
+  description:
+    "Freelance web developer in Dubai & UAE building custom React, Next.js websites, e-commerce storefronts, and mobile apps for businesses across Dubai, Abu Dhabi, and Sharjah.",
+  telephone: UAE_PHONE,
+  email: EMAIL,
+  priceRange: "AED 1,500 – AED 15,000+",
+  currenciesAccepted: "AED, INR, SAR, USD",
+  founder: { "@type": "Person", "@id": `${SITE_URL}/#person` },
+  areaServed: [
+    { "@type": "City", name: "Dubai" },
+    { "@type": "City", name: "Abu Dhabi" },
+    { "@type": "City", name: "Sharjah" },
+    { "@type": "Country", name: "United Arab Emirates" },
+  ],
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: UAE_PHONE,
+      contactType: "sales",
+      areaServed: "AE",
+      availableLanguage: ["English", "Malayalam", "Hindi"],
+    },
+    {
+      "@type": "ContactPoint",
+      telephone: PHONE,
+      contactType: "sales",
+      areaServed: "IN",
+      availableLanguage: ["English", "Malayalam", "Hindi"],
+    },
+  ],
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "5.0",
+    reviewCount: "5",
+    bestRating: "5",
+    worstRating: "1",
+  },
+  review: [
+    {
+      "@type": "Review",
+      author: { "@type": "Person", name: "Nisham" },
+      reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
+      reviewBody:
+        "Working with Sayyan was a game-changer for my project. He didn't just build it—he explained everything clearly and helped me understand the logic behind it. The final result was clean, professional, and delivered on time.",
+    },
+    {
+      "@type": "Review",
+      author: { "@type": "Person", name: "Nikita" },
+      reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
+      reviewBody:
+        "Sayyan handled our enterprise project with great professionalism and attention to detail. Communication was smooth, deadlines were strictly met, and the final product exceeded our expectations.",
+    },
+    {
+      "@type": "Review",
+      author: { "@type": "Person", name: "Abin Suresh" },
+      reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
+      reviewBody:
+        "Collaborating with Sayyan as a developer was a great experience. His code quality, React architecture, and problem-solving really stand out.",
+    },
+    {
+      "@type": "Review",
+      author: { "@type": "Person", name: "Muhammed Anas" },
+      reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
+      reviewBody:
+        "A dependable developer who handles complex full-stack challenges calmly and delivers solid, production-grade solutions every time.",
+    },
+    {
+      "@type": "Review",
+      author: { "@type": "Person", name: "Jasim Park" },
+      reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
+      reviewBody:
+        "Exceptional speed and technical execution. Delivered a high-performance web platform that boosted our client engagement significantly.",
+    },
+  ],
+  sameAs: [
+    GITHUB_URL,
+    LINKEDIN_URL,
+    INSTAGRAM_URL,
+    MAPS_URL,
+  ],
+};
+
 // ────────────────────────────────────────────────────────────────────────────
 
 export default function RootLayout({
@@ -316,15 +411,6 @@ export default function RootLayout({
   return (
     <html lang="en-IN">
       <head>
-        {/* ── GEO META – PRIMARY: MANJERI, KERALA ── */}
-        <meta name="geo.region" content="IN-KL" />
-        <meta
-          name="geo.placename"
-          content="Manjeri, Kerala"
-        />
-        <meta name="geo.position" content="11.1104106;76.1205454" />
-        <meta name="ICBM" content="11.1104106, 76.1205454" />
-
         {/* ── STRUCTURED DATA ── */}
         <script
           type="application/ld+json"
@@ -334,6 +420,12 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(localBusinessSchema),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(dubaiServiceSchema),
           }}
         />
         <script

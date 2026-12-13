@@ -53,6 +53,15 @@ export default function ContactPageClient() {
       <Navbar />
 
       <main className="relative z-10 w-full flex-grow flex flex-col items-center">
+        <div className="w-full max-w-7xl mx-auto px-6 pt-12 pb-2">
+          <p className="text-xs tracking-[0.4em] text-white/40 uppercase font-mono mb-3">
+            Dubai, UAE &amp; Manjeri, Kerala
+          </p>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tighter leading-none">
+            CONTACT <span className="bg-gradient-to-r from-white via-neutral-400 to-neutral-600 bg-clip-text text-transparent">SAYYAN</span>
+          </h1>
+        </div>
+
         {/* Contact Form */}
         <div className="w-full">
           <Suspense

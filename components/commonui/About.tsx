@@ -93,8 +93,8 @@ export const About = () => {
             <div className="relative group w-full max-w-sm p-3 rounded-3xl bg-white/[0.02] border border-white/10 backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.9)] hover:border-white/20 transition-all duration-700">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-black">
                 <Image
-                  src="/images/sayyan-profile-pic.jpeg"
-                  alt="Muhammed Sayyan E"
+                  src="/images/sayyan-profile-pic.webp"
+                  alt="Muhammed Sayyan E – Freelance Web Developer in Dubai and Kerala"
                   fill
                   unoptimized
                   className="object-cover object-top grayscale contrast-125 brightness-75 group-hover:grayscale-0 group-hover:scale-105 group-hover:brightness-95 transition-all duration-700 ease-out"

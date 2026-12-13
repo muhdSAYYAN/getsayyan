@@ -65,10 +65,11 @@ const CustomSelect = ({
   );
 };
 
-export default function ContactSection() {
+export default function ContactSection({ useH1 = false }: { useH1?: boolean }) {
   const searchParams = useSearchParams();
   const [service, setService] = useState("Premium Web Development");
-  const [countryCode, setCountryCode] = useState("🇮🇳 +91");
+  const [country, setCountry] = useState("UAE");
+  const [countryCode, setCountryCode] = useState("🇦🇪 +971");
 
   useEffect(() => {
     const serviceParam = searchParams.get("service");
@@ -76,6 +77,13 @@ export default function ContactSection() {
       setService(serviceParam);
     }
   }, [searchParams]);
+
+  const handleCountryChange = (val: string) => {
+    setCountry(val);
+    if (val === "UAE") setCountryCode("🇦🇪 +971");
+    else if (val === "India") setCountryCode("🇮🇳 +91");
+    else if (val === "Saudi") setCountryCode("🇸🇦 +966");
+  };
 
   const [loading, setLoading] = useState(false);
   const [popup, setPopup] = useState(false);
@@ -118,31 +126,94 @@ export default function ContactSection() {
               Contact
             </p>
 
-            <h2 className="text-5xl sm:text-6xl md:text-8xl font-black tracking-tighter mb-8 leading-none">
-              LET&apos;S <span className="bg-gradient-to-r from-white via-neutral-400 to-neutral-600 bg-clip-text text-transparent">TALK</span>
-            </h2>
-            <p className="text-lg text-white/60 max-w-md mb-12 leading-relaxed">
-              Have a project in mind? Let’s collaborate to build something
-              exceptional. I typically respond within 24 hours.
+            {useH1 ? (
+              <h1 className="text-5xl sm:text-6xl md:text-8xl font-black tracking-tighter mb-8 leading-none">
+                LET&apos;S <span className="bg-gradient-to-r from-white via-neutral-400 to-neutral-600 bg-clip-text text-transparent">TALK</span>
+              </h1>
+            ) : (
+              <h2 className="text-5xl sm:text-6xl md:text-8xl font-black tracking-tighter mb-8 leading-none">
+                LET&apos;S <span className="bg-gradient-to-r from-white via-neutral-400 to-neutral-600 bg-clip-text text-transparent">TALK</span>
+              </h2>
+            )}
+            <p className="text-lg text-white/60 max-w-md mb-10 leading-relaxed">
+              Have a project in Dubai, UAE, Kerala, or anywhere in the world? Let&apos;s collaborate to build something
+              exceptional. I typically respond within a few hours.
             </p>
 
-            <div className="space-y-6">
+            {/* Dual Contact Cards Side by Side */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+              <div className="rounded-2xl border border-white/15 bg-white/[0.03] p-5 flex flex-col gap-3">
+                <div>
+                  <p className="text-[10px] font-mono uppercase tracking-widest text-neutral-400">
+                    UAE (Dubai)
+                  </p>
+                  <p className="text-base font-bold text-white mt-0.5">
+                    +971 58 810 3378
+                  </p>
+                  <p className="text-xs text-neutral-400 mt-1">
+                    Dubai, United Arab Emirates
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <a
+                    href="tel:+971588103378"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-black text-xs font-bold hover:bg-neutral-200 transition-colors"
+                  >
+                    <Phone size={13} />
+                    Call
+                  </a>
+                  <a
+                    href="https://wa.me/971588103378"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 text-xs font-bold hover:bg-emerald-500/25 transition-colors"
+                  >
+                    <MessageCircle size={13} />
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-white/15 bg-white/[0.03] p-5 flex flex-col gap-3">
+                <div>
+                  <p className="text-[10px] font-mono uppercase tracking-widest text-neutral-400">
+                    India (Kerala)
+                  </p>
+                  <p className="text-base font-bold text-white mt-0.5">
+                    +91 80862 32426
+                  </p>
+                  <p className="text-xs text-neutral-400 mt-1">
+                    Manjeri, Malappuram, Kerala
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <a
+                    href="tel:+918086232426"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-bold hover:bg-white/20 transition-colors"
+                  >
+                    <Phone size={13} />
+                    Call
+                  </a>
+                  <a
+                    href="https://wa.me/918086232426"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 text-xs font-bold hover:bg-emerald-500/25 transition-colors"
+                  >
+                    <MessageCircle size={13} />
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-5">
               <a
                 href={`mailto:${selfData?.email}`}
                 className="flex items-center gap-4 text-neutral-300 hover:text-white transition-colors"
               >
                 <Mail size={20} className="text-slate-300 shrink-0" />
                 <span>{selfData?.email}</span>
-              </a>
-
-              <a
-                href={`https://wa.me/918086232426`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-4 text-neutral-300 hover:text-white transition-colors"
-              >
-                <Phone size={20} className="text-slate-300 shrink-0" />
-                <span>{selfData?.phone}</span>
               </a>
 
               <a
@@ -163,20 +234,19 @@ export default function ContactSection() {
               >
                 <MapPin size={20} className="text-slate-300 shrink-0 mt-0.5 group-hover:text-white transition-colors" />
                 <span className="leading-snug">
-                  {selfData.current_location.address}, {selfData.current_location.city}, {selfData.current_location.state}{" "}
-                  {selfData.current_location.postalCode}
+                  Near Kacherippadi Stand, Kacherippadi, Manjeri, Malappuram, Kerala 676123, India
                 </span>
               </a>
             </div>
 
-            <div className="mt-12 pt-12 border-t border-white/10">
+            <div className="mt-10 pt-10 border-t border-white/10">
               <p className="text-sm font-medium text-white/60 mb-4 flex items-center gap-3">
                 <span className="w-8 h-[1px] bg-white/20"></span>
-                Serving Clients Globally: 🇮🇳 🇦🇪 🇴🇲 🇬🇧
+                Serving Clients Globally: 🇦🇪 🇮🇳 🇸🇦 🇴🇲 🇬🇧
               </p>
               <blockquote className="text-neutral-500 italic text-sm leading-relaxed max-w-sm">
                 &quot;Distance is no longer a barrier to digital excellence. I
-                build high-performance solutions for businesses worldwide.&quot;
+                build high-performance solutions for businesses in Dubai, UAE, Kerala, and worldwide.&quot;
               </blockquote>
             </div>
           </GsapFade>
@@ -216,7 +286,16 @@ export default function ContactSection() {
                 />
               </div>
 
-              {/* COUNTRY & PHONE */}
+              {/* COUNTRY DROPDOWN */}
+              <CustomSelect
+                label="Country"
+                name="country"
+                value={country}
+                onChange={handleCountryChange}
+                options={["UAE", "India", "Saudi", "Other"]}
+              />
+
+              {/* COUNTRY CODE & PHONE */}
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
                 <div className="sm:col-span-5">
                   <CustomSelect
@@ -224,7 +303,7 @@ export default function ContactSection() {
                     name="countryCode"
                     value={countryCode}
                     onChange={setCountryCode}
-                    options={["🇮🇳 +91", "🇺🇸 +1", "🇬🇧 +44", "🇦🇪 +971", "🇦🇺 +61", "🇸🇦 +966", "🇴🇲 +968"]}
+                    options={["🇦🇪 +971", "🇮🇳 +91", "🇸🇦 +966", "🇴🇲 +968", "🇶🇦 +974", "🇰🇼 +965", "🇬🇧 +44", "🇺🇸 +1"]}
                   />
                 </div>
 
@@ -235,7 +314,7 @@ export default function ContactSection() {
                   <input
                     type="tel"
                     name="phone"
-                    placeholder="8086232426"
+                    placeholder="58 810 3378 / 80862 32426"
                     required
                     className="w-full bg-white/[0.03] hover:bg-white/[0.06] focus:bg-white/[0.08] rounded-2xl px-5 py-4 text-white placeholder:text-neutral-500 outline-none border-0 transition-all"
                   />
@@ -250,8 +329,9 @@ export default function ContactSection() {
                 onChange={setService}
                 options={[
                   "Premium Web Development",
-                  "App Development",
                   "E-Commerce Platforms",
+                  "React / Next.js Web Application",
+                  "App Development (React Native)",
                   "Warehouse Management",
                   "Hospital Management System",
                   "Technical Mentorship & Code Review",
@@ -266,7 +346,7 @@ export default function ContactSection() {
                 </label>
                 <input
                   name="budget"
-                  placeholder="e.g. $1,500 or ₹50,000"
+                  placeholder="e.g. AED 3,500 or ₹50,000"
                   className="w-full bg-white/[0.03] hover:bg-white/[0.06] focus:bg-white/[0.08] rounded-2xl px-5 py-4 text-white placeholder:text-neutral-500 outline-none border-0 transition-all"
                 />
               </div>
@@ -294,16 +374,25 @@ export default function ContactSection() {
                 <ArrowUpRight size={18} />
               </button>
 
-              {/* WHATSAPP DIRECT ACTION BUTTON */}
-              <div className="pt-4 border-t border-white/10 text-center">
+              {/* WHATSAPP DIRECT ACTION BUTTONS */}
+              <div className="pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3 text-center">
+                <a
+                  href="https://wa.me/971588103378?text=Hi%20Sayyan,%20I'm%20interested%20in%20discussing%20a%20UAE%20/%20Dubai%20project."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 font-bold text-xs uppercase tracking-wider transition-all"
+                >
+                  <MessageCircle size={16} />
+                  <span>WhatsApp UAE</span>
+                </a>
                 <a
                   href="https://wa.me/918086232426?text=Hi%20Sayyan,%20I'm%20interested%20in%20discussing%20a%20project."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-3 w-full py-4 px-6 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-white font-bold text-sm uppercase tracking-widest transition-all"
+                  className="inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-white font-bold text-xs uppercase tracking-wider transition-all"
                 >
-                  <MessageCircle size={18} className="text-slate-300" />
-                  <span>Direct Message on WhatsApp</span>
+                  <MessageCircle size={16} className="text-slate-300" />
+                  <span>WhatsApp India</span>
                 </a>
               </div>
             </form>
@@ -315,7 +404,7 @@ export default function ContactSection() {
       {popup && (
         <div className="fixed inset-0 flex items-center justify-center bg-black/80 backdrop-blur-md z-50 p-6">
           <div className="bg-[#141414] border border-white/10 rounded-3xl p-8 text-center max-w-sm w-full space-y-4">
-            <h3 className="text-2xl font-black text-white">Message Sent 🚀</h3>
+            <h3 className="text-2xl font-black text-white">Message Sent</h3>
             <p className="text-neutral-400 text-sm">
               Thank you for getting in touch. I will reply within 24 hours.
             </p>

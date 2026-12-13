@@ -101,6 +101,42 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
+      path: "/web-developer-abu-dhabi",
+      file: "app/web-developer-abu-dhabi/page.tsx",
+      changeFrequency: "monthly" as const,
+      priority: 0.95,
+    },
+    {
+      path: "/web-developer-sharjah",
+      file: "app/web-developer-sharjah/page.tsx",
+      changeFrequency: "monthly" as const,
+      priority: 0.95,
+    },
+    {
+      path: "/ecommerce-website-development-dubai",
+      file: "app/ecommerce-website-development-dubai/page.tsx",
+      changeFrequency: "monthly" as const,
+      priority: 0.95,
+    },
+    {
+      path: "/react-nextjs-developer-dubai",
+      file: "app/react-nextjs-developer-dubai/page.tsx",
+      changeFrequency: "monthly" as const,
+      priority: 0.95,
+    },
+    {
+      path: "/mobile-app-developer-dubai",
+      file: "app/mobile-app-developer-dubai/page.tsx",
+      changeFrequency: "monthly" as const,
+      priority: 0.95,
+    },
+    {
+      path: "/website-development-cost-dubai",
+      file: "app/website-development-cost-dubai/page.tsx",
+      changeFrequency: "monthly" as const,
+      priority: 0.95,
+    },
+    {
       path: "/web-developer-saudi-arabia",
       file: "app/web-developer-saudi-arabia/page.tsx",
       changeFrequency: "monthly" as const,

@@ -1,185 +1,197 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Navbar } from "@/components/commonui/Navbar";
-import { Footer } from "@/components/commonui/Footer";
-import { CheckCircle2, ArrowRight } from "lucide-react";
+import DubaiPageLayout, { type DubaiPageContent } from "@/components/commonui/DubaiPageLayout";
+import { buildDubaiPageSchema } from "@/lib/dubaiSchema";
+
+const PAGE_URL = "https://getsayyan.com/web-developer-uae";
 
 export const metadata: Metadata = {
-  title: "Hire Freelance Web Developer in UAE & Abu Dhabi | Software Developer | Sayyan",
+  title: {
+    absolute: "Web Developer in UAE | Freelance Full-Stack & Next.js Engineer | Sayyan",
+  },
   description:
-    "Hire a top freelance web developer & software developer for UAE, Dubai, Abu Dhabi, Sharjah. Kerala-based remote specialist — React, Next.js, MERN stack. WhatsApp-first. Competitive rates.",
+    "Hire a freelance web developer in UAE serving Dubai, Abu Dhabi, Sharjah, Ajman & RAK. Custom React, Next.js & MERN applications. UAE: +971 58 810 3378.",
   keywords: [
-    "web developer UAE",
-    "web developer Abu Dhabi",
-    "software developer UAE",
-    "software developer Abu Dhabi",
+    "web developer in UAE",
     "freelance web developer UAE",
-    "freelance developer UAE",
-    "freelance developer Abu Dhabi",
-    "hire web developer UAE",
-    "hire web developer Abu Dhabi",
-    "best web developer UAE",
+    "software developer UAE",
     "React developer UAE",
     "Next.js developer UAE",
-    "MERN developer UAE",
     "full stack developer UAE",
-    "website developer UAE",
-    "web development company UAE",
-    "Kerala developer for UAE",
-    "Indian web developer UAE",
-    "remote web developer UAE",
-    "affordable web developer UAE",
+    "hire web developer UAE",
+    "web development UAE",
+    "custom software UAE",
   ],
-  alternates: { canonical: "https://getsayyan.com/web-developer-uae" },
+  alternates: {
+    canonical: PAGE_URL,
+    languages: {
+      "en-AE": PAGE_URL,
+    },
+  },
+  other: {
+    "geo.region": "AE-DU",
+    "geo.placename": "Dubai",
+  },
   openGraph: {
-    title: "Hire Freelance Web Developer in UAE, Abu Dhabi | React & Next.js Expert | Sayyan",
+    title: "Web Developer in UAE | Freelance Full-Stack Engineer | Sayyan",
     description:
-      "Top freelance web & software developer for UAE, Abu Dhabi, Dubai, Sharjah. Kerala-based remote specialist — React, Next.js, MERN. WhatsApp-first. Competitive rates.",
-    url: "https://getsayyan.com/web-developer-uae",
-    siteName: "Sayyan – Freelance Developer UAE",
+      "Full-stack web and software development across Dubai, Abu Dhabi, Sharjah & all UAE Emirates. Direct WhatsApp UAE: +971 58 810 3378.",
+    url: PAGE_URL,
+    siteName: "Sayyan – Web Developer in UAE",
     locale: "en_AE",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hire Freelance Web Developer in UAE & Abu Dhabi | Sayyan",
+    title: "Web Developer in UAE | Sayyan",
     description:
-      "Top freelance web & software developer for UAE, Abu Dhabi, Dubai, Sharjah. Kerala-based, WhatsApp-first.",
+      "Hire a freelance full-stack web developer across Dubai, Abu Dhabi, Sharjah & all UAE. +971 58 810 3378.",
   },
 };
 
-const pageSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
+const faqs = [
+  {
+    q: "Which Emirates do you cover across the UAE?",
+    a: "I support businesses across all seven Emirates—Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah, and Umm Al Quwain—with fast online collaboration on UAE WhatsApp (+971 58 810 3378) and scheduled video calls in GST.",
+  },
+  {
+    q: "Do you handle both frontend UI and backend database engineering?",
+    a: "Yes. As a full-stack MERN and Next.js engineer, I build everything end-to-end: responsive React/TypeScript interfaces, Node.js/Express REST APIs, PostgreSQL or MongoDB schemas, authentication, and cloud hosting.",
+  },
+  {
+    q: "What makes your UAE freelance pricing more cost-effective than local agencies?",
+    a: "Operating as an independent senior engineer backed by my Kerala studio allows me to deliver Dubai-grade React and Next.js engineering without heavy office lease or sales-team markups, saving UAE businesses 40–60% on build costs.",
+  },
+  {
+    q: "Can you maintain or upgrade an existing UAE company website?",
+    a: "Yes. I regularly audit, speed-optimize, and migrate slow WordPress or outdated React sites in the UAE to modern Next.js architectures, improving Google rankings and mobile conversion rates.",
+  },
+];
+
+const content: DubaiPageContent = {
+  breadcrumb: "Web Developer in UAE",
+  h1Prefix: "FULL-STACK WEB DEVELOPER IN",
+  h1Highlight: "UNITED ARAB EMIRATES",
+  introParagraphs: [
+    "Businesses operating across the United Arab Emirates need digital products that perform reliably under high mobile traffic, support multi-currency or bilingual workflows, and convert visitors across desktop and smartphones. As a freelance web developer in UAE, I design and engineer custom web applications, corporate portals, and software systems for organizations across Dubai, Abu Dhabi, Sharjah, Ajman, and Ras Al Khaimah.",
+    "Instead of handing your brand off to junior agency contractors, you collaborate directly with a seasoned React, Next.js, TypeScript, and Node.js specialist with over three years of production shipping experience across clinical EMR platforms, retail POS dashboards, and GCC engineering portals.",
+    "Reach me immediately on UAE WhatsApp or phone at +971 58 810 3378 (or my India studio line at +91 80862 32426) for an honest architectural review and fixed AED proposal.",
+  ],
+  whyHeading: "Engineering Standards Built for UAE Enterprises & Growing Brands",
+  whyPoints: [
+    "Emirates-wide coverage serving Dubai, Abu Dhabi, Sharjah, Ajman, RAK, Fujairah & UAQ",
+    "Direct GST time-zone overlap for daily WhatsApp updates and Google Meet sprint demos",
+    "End-to-end MERN & PostgreSQL stack ownership from database schema to CDN edge deployment",
+    "Built-in UAE compliance readiness: UAE Pass-compatible OAuth flows, VAT invoicing, and privacy best practices",
+    "Strict performance budgets targeting 95+ Lighthouse scores and under 2.5s Largest Contentful Paint",
+    "Full code ownership via GitHub with clean documentation for your internal IT or marketing team",
+  ],
+  servicesHeading: "Complete UAE Software & Web Engineering Capabilities",
+  services: [
     {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://getsayyan.com" },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Web Developer UAE",
-          item: "https://getsayyan.com/web-developer-uae",
-        },
+      title: "Multi-Branch Corporate Portals",
+      desc: "Unified digital headquarters for UAE holding groups, trading companies, and service providers spanning Abu Dhabi, Dubai, and the Northern Emirates.",
+    },
+    {
+      title: "Warehouse, ERP & POS Systems",
+      desc: "Real-time inventory dashboards, multi-register retail billing systems, and stock transfer portals engineered with Node.js, Express, and PostgreSQL.",
+    },
+    {
+      title: "Healthcare & Booking Applications",
+      desc: "Patient scheduling, doctor availability calendars, and Electronic Medical Record portals modeled on production clinical software experience.",
+    },
+    {
+      title: "API Integrations & Automation",
+      desc: "Connecting CRM platforms, WhatsApp Business notifications, payment gateways, and logistics trackers into seamless automated workflows.",
+    },
+  ],
+  deepDiveHeading: "Serving Every Emirate Without Compromise",
+  deepDiveParagraphs: [
+    "Every Emirate has a distinct commercial rhythm—from enterprise procurement and energy contractors in Abu Dhabi to fast-scaling SaaS startups in Dubai and manufacturing or education hubs in Sharjah and Ajman. A generic template rarely matches the operational nuances of UAE businesses.",
+    "By pairing component-driven React interfaces with rock-solid backend APIs, I help UAE founders eliminate spreadsheet bottlenecks, replace clunky legacy software, and launch search-engine-ready web platforms that attract organic traffic across Google.ae.",
+  ],
+  processHeading: "How UAE Projects Move From Idea to Production",
+  processSteps: [
+    {
+      step: "01 / Scope Audit",
+      title: "Requirements Mapping",
+      desc: "We define user roles, Emirates target markets, payment/CRM integrations, and exact KPIs on a discovery call.",
+    },
+    {
+      step: "02 / Blueprint",
+      title: "System Design & Quote",
+      desc: "Database schema, component architecture, and a locked AED milestone schedule are approved before development begins.",
+    },
+    {
+      step: "03 / Sprint Build",
+      title: "Iterative Engineering",
+      desc: "Clean TypeScript modules are deployed to a live preview environment every week so your team can test early.",
+    },
+    {
+      step: "04 / Scale",
+      title: "Launch & Care Plan",
+      desc: "Zero-downtime DNS cutover, Google Search Console indexing, and optional monthly SLA maintenance.",
+    },
+  ],
+  pricingHeading: "UAE Freelance Development Investment (AED)",
+  pricingNote: "Clear milestone billing in AED—pay as each verified stage goes live on staging.",
+  pricingTiers: [
+    {
+      name: "Emirates Starter Site",
+      price: "AED 1,800",
+      timeline: "1–2 Weeks",
+      features: [
+        "5 custom responsive Next.js pages",
+        "UAE & Google.ae local SEO setup",
+        "WhatsApp +971 lead capture integration",
+        "SSL, sitemap & speed optimization",
       ],
     },
     {
-      "@type": "Service",
-      name: "Freelance Web Development for UAE, Abu Dhabi & Dubai",
-      serviceType: "Freelance Web Development",
-      description:
-        "Top freelance web developer and software developer for UAE, Abu Dhabi, Dubai, and Sharjah. Kerala-based remote specialist — React, Next.js, MERN stack development.",
-      provider: {
-        "@type": "ProfessionalService",
-        "@id": "https://getsayyan.com/#business",
-        name: "Sayyan Web Solutions",
-      },
-      areaServed: [
-        "United Arab Emirates",
-        "Abu Dhabi",
-        "Dubai",
-        "Sharjah",
+      name: "UAE Business & Commerce",
+      price: "AED 4,800",
+      timeline: "3–4 Weeks",
+      features: [
+        "Dynamic catalog, services or booking flows",
+        "AED payment gateway & VAT invoice PDFs",
+        "Admin dashboard for content & orders",
+        "Multi-emirate SEO landing architecture",
+      ],
+    },
+    {
+      name: "Enterprise Web Platform",
+      price: "AED 9,000+",
+      timeline: "5–8 Weeks",
+      features: [
+        "Custom React + Node.js + SQL/NoSQL stack",
+        "Multi-branch permissions & audit logs",
+        "Third-party ERP / WhatsApp API hooks",
+        "Long-term SLA support & scaling",
       ],
     },
   ],
+  faqHeading: "UAE Web Development Questions Answered",
+  faqs,
+  ctaPrimaryLabel: "Discuss Your UAE Project Today",
+  relatedLinks: [
+    { href: "/web-developer-dubai", label: "Web Developer in Dubai" },
+    { href: "/web-developer-abu-dhabi", label: "Web Developer in Abu Dhabi" },
+    { href: "/web-developer-sharjah", label: "Web Developer in Sharjah" },
+    { href: "/ecommerce-website-development-dubai", label: "E-Commerce Website Dubai" },
+    { href: "/react-nextjs-developer-dubai", label: "React & Next.js Developer Dubai" },
+    { href: "/mobile-app-developer-dubai", label: "Mobile App Developer Dubai" },
+    { href: "/website-development-cost-dubai", label: "Website Cost in Dubai (AED)" },
+    { href: "/hire-web-developer-gcc", label: "Hire Developer — GCC" },
+  ],
+  schema: buildDubaiPageSchema({
+    url: PAGE_URL,
+    breadcrumbName: "Web Developer in UAE",
+    serviceName: "Sayyan – Freelance Web Developer in UAE",
+    serviceDescription:
+      "Full-stack freelance web developer serving Dubai, Abu Dhabi, Sharjah, and all Emirates across the UAE with React, Next.js, and MERN applications.",
+    faqs,
+  }),
 };
 
 export default function WebDeveloperUaePage() {
-  return (
-    <div className="relative min-h-screen flex flex-col justify-between overflow-x-hidden text-white pt-32 bg-transparent">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
-      />
-      <Navbar />
-
-      <main className="max-w-4xl mx-auto px-6 py-12 flex-grow w-full">
-        <div className="flex items-center gap-2 text-xs tracking-widest text-white/40 uppercase mb-8">
-          <Link href="/" className="hover:text-white transition-colors">Home</Link>
-          <span>/</span>
-          <span className="text-white/80">Web Developer UAE</span>
-        </div>
-
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter leading-none mb-8">
-          FREELANCE WEB DEVELOPER FOR{" "}
-          <span className="bg-gradient-to-r from-white via-neutral-400 to-neutral-600 bg-clip-text text-transparent">
-            UAE
-          </span>
-        </h1>
-
-        <p className="text-xl text-neutral-300 leading-relaxed mb-5">
-          I work as a <strong className="text-white">freelance web developer and software developer</strong> for businesses across{" "}
-          <strong className="text-white">UAE — Dubai, Abu Dhabi, and Sharjah</strong> — building custom websites, React & Next.js web apps, e-commerce platforms, and scalable digital solutions remotely from Kerala, India.
-        </p>
-        <p className="text-lg text-neutral-400 leading-relaxed mb-12">
-          World-class quality. Competitive pricing vs. UAE agencies. WhatsApp-first. Time zone overlap. Fixed-fee — full upfront quote.
-        </p>
-
-        {/* Regions */}
-        <div className="mb-12 space-y-6">
-          {[
-            {
-              city: "Abu Dhabi",
-              desc: "Full-stack web and software development for Abu Dhabi businesses — custom portals, e-commerce, POS systems, REST APIs, and enterprise web applications.",
-            },
-            {
-              city: "Dubai",
-              desc: "Custom Next.js web applications, React dashboards, mobile apps, and digital storefronts for Dubai startups and established enterprises.",
-            },
-            {
-              city: "Sharjah & Other Emirates",
-              desc: "Web development, mobile apps, and software solutions for businesses across all UAE emirates — Sharjah, Ajman, Ras Al Khaimah, Fujairah, and Umm Al Quwain.",
-            },
-          ].map(({ city, desc }) => (
-            <div key={city} className="border-l-2 border-slate-500 pl-6 space-y-2">
-              <h2 className="text-xl font-bold text-white">{city}</h2>
-              <p className="text-neutral-300 leading-relaxed text-sm">{desc}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="bg-white/[0.02] border border-white/10 rounded-3xl p-8 md:p-12 mb-12 backdrop-blur-xl">
-          <h2 className="text-2xl font-bold mb-6">Why UAE Businesses Hire a Kerala Freelance Developer:</h2>
-          <ul className="space-y-4 text-neutral-300 text-base md:text-lg">
-            {[
-              "Significant cost savings vs. UAE web development agencies",
-              "WhatsApp-first communication — real-time replies during UAE business hours",
-              "Fixed-fee pricing — full quote upfront, no hourly billing surprises",
-              "Direct access to the developer building your product",
-              "Familiar with UAE & Malayali business culture",
-              "Post-launch support, maintenance, and feature additions",
-            ].map((item, idx) => (
-              <li key={idx} className="flex items-start gap-4">
-                <CheckCircle2 className="w-6 h-6 text-slate-300 shrink-0 mt-0.5" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="text-center pt-8 border-t border-white/10">
-          <p className="text-neutral-400 mb-6 text-sm">
-            Need a reliable freelance web developer for your UAE or Abu Dhabi project? Let's talk.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-3 px-10 py-5 bg-white text-black font-bold uppercase tracking-widest rounded-full hover:bg-neutral-200 transition-all shadow-[0_0_30px_rgba(255,255,255,0.15)]"
-            >
-              → Start Your UAE Project <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/hire-web-developer-gcc"
-              className="inline-flex items-center gap-3 px-8 py-4 border border-white/20 text-white/70 font-mono text-xs uppercase tracking-widest rounded-full hover:border-white/50 hover:text-white transition-all"
-            >
-              All GCC Services
-            </Link>
-          </div>
-        </div>
-      </main>
-
-      <Footer />
-    </div>
-  );
+  return <DubaiPageLayout content={content} />;
 }
-
