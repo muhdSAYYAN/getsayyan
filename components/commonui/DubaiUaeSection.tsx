@@ -33,6 +33,11 @@ const dubaiPages = [
     desc: "Dedicated TypeScript, React, and Next.js frontend & full-stack engineering for SaaS and digital products.",
   },
   {
+    href: "/software-developer-dubai",
+    title: "Software Developer in Dubai",
+    desc: "Custom SaaS, POS, clinical EMR, and warehouse software engineered with TypeScript, Node.js & PostgreSQL.",
+  },
+  {
     href: "/mobile-app-developer-dubai",
     title: "Mobile App Developer Dubai",
     desc: "Cross-platform React Native iOS & Android apps engineered for UAE startups, delivery, and booking platforms.",
@@ -45,10 +50,13 @@ const dubaiPages = [
 ];
 
 const keralaPages = [
-  { href: "/web-developer-kerala", label: "Web Developer in Kerala" },
-  { href: "/web-developer-malappuram", label: "Web Developer in Malappuram" },
-  { href: "/web-developer-kozhikode", label: "Web Developer in Kozhikode" },
-  { href: "/web-developer-perinthalmanna", label: "Web Developer in Perinthalmanna" },
+  { href: "/web-developer-kerala", label: "Web Developer Kerala" },
+  { href: "/software-developer-kerala", label: "Software Developer Kerala" },
+  { href: "/app-developer-kerala", label: "App Developer Kerala" },
+  { href: "/web-developer-malappuram", label: "Malappuram" },
+  { href: "/web-developer-kozhikode", label: "Kozhikode" },
+  { href: "/web-developer-perinthalmanna", label: "Perinthalmanna" },
+  { href: "/web-developer-kochi", label: "Kochi" },
 ];
 
 export default function DubaiUaeSection() {
@@ -148,7 +156,7 @@ export default function DubaiUaeSection() {
         </div>
 
         {/* Dubai & UAE Pages Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
           {dubaiPages.map((page) => (
             <Link
               key={page.href}

@@ -174,6 +174,9 @@ export const Footer = () => {
                 UAE Solutions
               </p>
               <nav className="flex flex-col gap-2 text-xs" aria-label="UAE solutions">
+                <Link href="/software-developer-dubai" className="hover:text-white transition-colors">
+                  Software Dubai
+                </Link>
                 <Link href="/ecommerce-website-development-dubai" className="hover:text-white transition-colors">
                   E-Commerce Dubai
                 </Link>
@@ -196,7 +199,13 @@ export const Footer = () => {
               </p>
               <nav className="flex flex-col gap-2 text-xs" aria-label="Kerala and GCC">
                 <Link href="/web-developer-kerala" className="hover:text-white transition-colors">
-                  Kerala
+                  Web Kerala
+                </Link>
+                <Link href="/software-developer-kerala" className="hover:text-white transition-colors">
+                  Software Kerala
+                </Link>
+                <Link href="/app-developer-kerala" className="hover:text-white transition-colors">
+                  Apps Kerala
                 </Link>
                 <Link href="/web-developer-malappuram" className="hover:text-white transition-colors">
                   Malappuram
@@ -206,6 +215,9 @@ export const Footer = () => {
                 </Link>
                 <Link href="/web-developer-perinthalmanna" className="hover:text-white transition-colors">
                   Perinthalmanna
+                </Link>
+                <Link href="/web-developer-kochi" className="hover:text-white transition-colors">
+                  Kochi
                 </Link>
                 <Link href="/web-developer-saudi-arabia" className="hover:text-white transition-colors">
                   Saudi Arabia

@@ -232,6 +232,25 @@ export default function WebDeveloperKeralaPage() {
           </ul>
         </div>
 
+        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 mb-12 flex flex-wrap gap-2.5">
+          {[
+            { href: "/software-developer-kerala", label: "Software Developer Kerala" },
+            { href: "/app-developer-kerala", label: "App Developer Kerala" },
+            { href: "/web-developer-malappuram", label: "Web Developer Malappuram" },
+            { href: "/web-developer-kozhikode", label: "Web Developer Kozhikode" },
+            { href: "/web-developer-perinthalmanna", label: "Web Developer Perinthalmanna" },
+            { href: "/web-developer-kochi", label: "Web Developer Kochi" },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="px-4 py-2 rounded-full border border-white/15 bg-white/5 hover:bg-white hover:text-black text-xs font-medium text-neutral-200 transition-colors"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+
         <div className="text-center">
           <p className="text-neutral-400 mb-6 text-sm">
             Looking for a freelance web developer in Malappuram, Kozhikode, or Perinthalmanna? Let's talk.

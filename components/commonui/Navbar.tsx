@@ -8,12 +8,13 @@ import { ChevronDown } from "lucide-react";
 
 const dubaiLinks = [
   { href: "/web-developer-dubai", label: "Web Developer in Dubai" },
+  { href: "/software-developer-dubai", label: "Software Developer in Dubai" },
+  { href: "/mobile-app-developer-dubai", label: "Mobile App Developer Dubai" },
   { href: "/web-developer-uae", label: "Web Developer in UAE" },
   { href: "/web-developer-abu-dhabi", label: "Web Developer in Abu Dhabi" },
   { href: "/web-developer-sharjah", label: "Web Developer in Sharjah" },
   { href: "/ecommerce-website-development-dubai", label: "E-Commerce in Dubai" },
   { href: "/react-nextjs-developer-dubai", label: "React & Next.js Dubai" },
-  { href: "/mobile-app-developer-dubai", label: "Mobile App Developer Dubai" },
   { href: "/website-development-cost-dubai", label: "Website Cost Dubai (AED)" },
   { href: "/hire-web-developer-gcc", label: "GCC & Saudi Services" },
 ];

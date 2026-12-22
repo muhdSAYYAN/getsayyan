@@ -13,12 +13,17 @@ import { Footer } from "@/components/commonui/Footer";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Freelance Web Developer in Dubai & Kerala | Sayyan – React & Next.js",
+    absolute: "Freelance Web, Software & App Developer in Kerala & Dubai | Sayyan",
   },
   description:
-    "Hire a freelance web developer in Dubai & Kerala. Custom websites, e-commerce & web apps in React/Next.js. UAE: +971 58 810 3378 | India: +91 80862 32426.",
+    "Hire a freelance web, software & app developer in Kerala & Dubai. React, Next.js, Node.js & mobile apps. UAE: +971 58 810 3378 | India: +91 80862 32426.",
   alternates: {
     canonical: "https://getsayyan.com",
+    languages: {
+      "en-IN": "https://getsayyan.com",
+      "en-AE": "https://getsayyan.com/web-developer-dubai",
+      "x-default": "https://getsayyan.com",
+    },
   },
 };
 
