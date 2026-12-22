@@ -70,6 +70,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     // Location-Specific Landing Pages — Kerala
     {
+      path: "/software-developer-kerala",
+      file: "app/software-developer-kerala/page.tsx",
+      changeFrequency: "monthly" as const,
+      priority: 0.95,
+    },
+    {
+      path: "/app-developer-kerala",
+      file: "app/app-developer-kerala/page.tsx",
+      changeFrequency: "monthly" as const,
+      priority: 0.95,
+    },
+    {
+      path: "/web-developer-kochi",
+      file: "app/web-developer-kochi/page.tsx",
+      changeFrequency: "monthly" as const,
+      priority: 0.95,
+    },
+    {
       path: "/web-developer-malappuram",
       file: "app/web-developer-malappuram/page.tsx",
       changeFrequency: "monthly" as const,
@@ -91,6 +109,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       path: "/web-developer-dubai",
       file: "app/web-developer-dubai/page.tsx",
+      changeFrequency: "monthly" as const,
+      priority: 0.95,
+    },
+    {
+      path: "/software-developer-dubai",
+      file: "app/software-developer-dubai/page.tsx",
       changeFrequency: "monthly" as const,
       priority: 0.95,
     },

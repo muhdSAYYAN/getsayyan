@@ -2,12 +2,18 @@ import Link from "next/link";
 
 const regionalLinks = [
   { href: "/web-developer-dubai", label: "Freelance Web Developer in Dubai" },
+  { href: "/software-developer-dubai", label: "Software Developer in Dubai" },
+  { href: "/mobile-app-developer-dubai", label: "Mobile App Developer Dubai" },
   { href: "/web-developer-uae", label: "Web Developer in UAE" },
   { href: "/ecommerce-website-development-dubai", label: "E-Commerce Development Dubai" },
   { href: "/react-nextjs-developer-dubai", label: "React & Next.js Developer Dubai" },
   { href: "/website-development-cost-dubai", label: "Website Cost in Dubai (AED)" },
   { href: "/web-developer-kerala", label: "Web Developer in Kerala" },
-  { href: "/web-developer-malappuram", label: "Web Developer in Malappuram" },
+  { href: "/software-developer-kerala", label: "Software Developer in Kerala" },
+  { href: "/app-developer-kerala", label: "App Developer in Kerala" },
+  { href: "/web-developer-malappuram", label: "Malappuram" },
+  { href: "/web-developer-kozhikode", label: "Kozhikode" },
+  { href: "/web-developer-kochi", label: "Kochi" },
 ];
 
 export default function CaseStudyRelatedServices() {

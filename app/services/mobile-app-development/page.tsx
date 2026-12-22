@@ -83,7 +83,7 @@ export default function MobileAppServicePage() {
           Cross-platform mobile applications for iOS and Android built with React Native, offline synchronization, and seamless backend API integration.
         </p>
 
-        <div className="bg-white/[0.02] border border-white/10 rounded-3xl p-8 md:p-12 mb-16 backdrop-blur-xl space-y-6">
+        <div className="bg-white/[0.02] border border-white/10 rounded-3xl p-8 md:p-12 mb-12 backdrop-blur-xl space-y-6">
           <h2 className="text-2xl font-bold">Key Technical Features:</h2>
           <ul className="space-y-4 text-neutral-300 text-lg">
             {[
@@ -98,6 +98,31 @@ export default function MobileAppServicePage() {
               </li>
             ))}
           </ul>
+        </div>
+
+        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 mb-12 space-y-3">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-white/80">
+            Mobile App Services by Region
+          </h2>
+          <div className="flex flex-wrap gap-2.5">
+            {[
+              { href: "/app-developer-kerala", label: "App Developer Kerala" },
+              { href: "/mobile-app-developer-dubai", label: "Mobile App Developer Dubai" },
+              { href: "/software-developer-kerala", label: "Software Developer Kerala" },
+              { href: "/software-developer-dubai", label: "Software Developer Dubai" },
+              { href: "/web-developer-malappuram", label: "Malappuram" },
+              { href: "/web-developer-kozhikode", label: "Kozhikode" },
+              { href: "/web-developer-uae", label: "UAE" },
+            ].map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="px-4 py-2 rounded-full border border-white/15 bg-white/5 hover:bg-white hover:text-black text-xs font-medium text-neutral-200 transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
         </div>
 
         <div className="text-center pt-8 border-t border-white/10">

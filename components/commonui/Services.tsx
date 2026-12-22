@@ -1,45 +1,52 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { Code2, Layout, Database, Smartphone, Cpu, Globe, ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { GsapFade } from "./GsapFade";
 
 const services = [
   {
-    title: "Premium Web Development",
+    title: "Web & Next.js Development",
     description:
-      "Building high-performance, scalable web applications using modern frameworks like React.js and Next.js.",
+      "High-performance websites and SSR web platforms built with React.js and Next.js for businesses in Kerala and Dubai.",
+    href: "/services/web-development",
     icon: <Code2 className="w-6 h-6 text-slate-300" />,
   },
   {
-    title: "App Development",
+    title: "Mobile App Development",
     description:
-      "Crafting native-feel, cross-platform mobile experiences for iOS and Android using React Native.",
+      "Cross-platform iOS and Android apps built with React Native—serving startups across Dubai, UAE, and Kerala.",
+    href: "/services/mobile-app-development",
     icon: <Smartphone className="w-6 h-6 text-slate-300" />,
   },
   {
-    title: "API & Backend Integration",
+    title: "Custom Software & APIs",
     description:
-      "Custom RESTful API development, third-party service integration, and scalable database workflow automation.",
+      "Full-stack MERN/PostgreSQL software, clinical EMR, POS systems, and REST API workflows engineered to scale.",
+    href: "/software-developer-kerala",
     icon: <Cpu className="w-6 h-6 text-slate-300" />,
   },
   {
     title: "E-Commerce Platforms",
     description:
-      "Full-featured online stores with payment integration, inventory management, and globally scalable architecture.",
+      "High-converting online stores with AED & INR payment gateways, inventory sync, and WhatsApp checkout.",
+    href: "/services/ecommerce-development",
     icon: <Globe className="w-6 h-6 text-slate-300" />,
   },
   {
-    title: "Warehouse Management",
+    title: "Warehouse & POS Systems",
     description:
-      "Streamlined warehouse & logistics operations systems for accurate inventory tracking and stock flow.",
+      "Streamlined warehouse, retail billing, and logistics dashboards for accurate real-time inventory control.",
+    href: "/services/warehouse-management-systems",
     icon: <Database className="w-6 h-6 text-slate-300" />,
   },
   {
-    title: "Academic Projects",
+    title: "Academic & Capstone Projects",
     description:
-      "Helping students build sophisticated college projects with architecture guidance and clean code.",
+      "1-on-1 architecture mentorship and clean full-stack implementation for final-year engineering students.",
+    href: "/services/academic-projects",
     icon: <Layout className="w-6 h-6 text-slate-300" />,
   },
 ];
@@ -94,7 +101,10 @@ export default function Services() {
               delay={index * 0.08}
               className="h-full"
             >
-              <div className="p-8 rounded-3xl bg-white/[0.02] border border-white/10 hover:border-white/20 hover:bg-white/[0.05] transition-all duration-500 flex flex-col justify-between h-full group backdrop-blur-xl">
+              <Link
+                href={service.href}
+                className="p-8 rounded-3xl bg-white/[0.02] border border-white/10 hover:border-white/20 hover:bg-white/[0.05] transition-all duration-500 flex flex-col justify-between h-full group backdrop-blur-xl"
+              >
                 <div>
                   <div className="flex items-center justify-between mb-8">
                     <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 group-hover:bg-white group-hover:text-black transition-all duration-500">
@@ -115,10 +125,10 @@ export default function Services() {
                 </div>
 
                 <div className="pt-6 mt-6 border-t border-white/5 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/40 group-hover:text-white transition-colors">
-                  <span>Learn More</span>
+                  <span>Explore Service</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                 </div>
-              </div>
+              </Link>
             </GsapFade>
           ))}
         </div>
